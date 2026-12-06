@@ -8,18 +8,28 @@
 
 Windowsパソコン、CS&AIのダブルモーター、マイクが必要です。
 
+音声認識にはTensorFlowを使っています。
+
 ## Files
 
-・voice_controlled_robot.py：プログラムです。
+・voice_controlled_robot.py：プログラムです。動作環境に合わせて「card_color」「card_serial」を修正してください。
 
 ・soundclassifier_with_metadata.tflite：学習したモデル。プロジェクトをエクスポートしたファイルです。
 
 ・project.tm：Teachable Machineのプロジェクトファイル。
 
-## ライセンス
-
-ライセンス
-
 ## Movie
 
 https://www.youtube.com/watch?v=MCyW6Y3JoW0
+
+## ライセンス
+
+・当プログラムの著作権は株式会社アフレルと松原拓也に帰属します。
+
+・当プログラムの商用利用は禁止します。
+
+・当プログラムの動作保証とサポートはいたしかねます。
+
+AFREL TECH BLOG Webサイト
+
+https://afrel.co.jp/techblog/
