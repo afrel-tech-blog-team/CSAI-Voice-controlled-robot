@@ -23,7 +23,7 @@ doublemotor = le.DoubleMotor()
 def select_microphone():
     devices = sd.query_devices()
     microphones = []
-    print("使用可能なマイク\\n")
+    print("使用可能なマイク\n")
     for device_id, device in enumerate(devices):
         if device["max_input_channels"] > 0:
             microphones.append(device_id)
@@ -34,7 +34,7 @@ def select_microphone():
 
     while True:
         try:
-            number = int(input("\\n使用するマイクの番号: "))
+            number = int(input("\n使用するマイクの番号: "))
             if 0 <= number < len(microphones):
                 break
             print("正しい番号を入力してください")
@@ -42,7 +42,7 @@ def select_microphone():
             print("数字を入力してください")
 
     device_id = microphones[number]
-    print("\\n選択したマイク:", sd.query_devices(device_id)["name"])
+    print("\n選択したマイク:", sd.query_devices(device_id)["name"])
     return device_id
 
 
@@ -51,7 +51,7 @@ def load_model():
     if not os.path.exists(MODEL_PATH):
         raise FileNotFoundError("モデルファイルが見つかりません: " + MODEL_PATH)
 
-    print("\\nモデルを読み込んでいます...")
+    print("\nモデルを読み込んでいます...")
     interpreter = tf.lite.Interpreter(model_path=MODEL_PATH)
     interpreter.allocate_tensors()
     input_details, output_details = interpreter.get_input_details(), interpreter.get_output_details()
@@ -149,7 +149,7 @@ def main():
     try:
         with sd.InputStream(device=device_id, samplerate=SAMPLE_RATE,
                             channels=CHANNELS, dtype="float32", blocksize=2048) as stream:
-            print("\\nListening...")
+            print("\nListening...")
             while True:
                 data, overflowed = stream.read(2048)
                 if overflowed:
@@ -162,7 +162,7 @@ def main():
                     audio_buffer = audio_buffer[HOP_SIZE:]
 
     except KeyboardInterrupt:
-        print("\\n録音を終了します")
+        print("\n録音を終了します")
     finally:
         disconnect_motor()
         print("プログラム終了")
@@ -172,6 +172,6 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as e:
-        print("\\nエラー:")
+        print("\nエラー:")
         print(e)
         sys.exit(1)
